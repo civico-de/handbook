@@ -107,7 +107,7 @@ The dev stack and every CI gate run in the
 
 ```bash
 cd .docker
-docker compose up -d     # CiviCRM on http://localhost:8080, admin/admin
+docker compose up -d     # CiviCRM on http://handbook.localhost, admin/admin
 docker compose exec -w /var/www/html/ext/handbook app ck ci
 ```
 
