@@ -33,7 +33,6 @@ parameters:
 			# phpstan-tests.neon.dist analyses the suite in a second pass
 			- tests (?)
 		analyseAndScan:
-			- phpstanBootstrap.php
 			# ckdeps config; its analyser classes exist only in the image's toolbelt
 			- composer-dependency-analyser.php
 			- vendor (?)
@@ -45,11 +44,12 @@ parameters:
 	# scanDirectories:
 	#	# Core component extensions live off the classloader path — add the
 	#	# ones whose types you touch (extensions in info.xml <requires> are
-	#	# autoloaded by phpstanBootstrap.php already), e.g.:
+	#	# autoloaded by the image's phpstan bootstrap already), e.g.:
 	#	# - /var/www/html/core/ext/civi_mail
 	#	# - /var/www/html/core/ext/flexmailer/src
 	bootstrapFiles:
-		- phpstanBootstrap.php
+		# Core, its ext packages and the info.xml <requires>, shipped in the image.
+		- /opt/civikitchen/toolbelt/phpstan-config/bootstrap.php
 	civikitchen:
 		# ck.sql.unknownTable checks `civicrm_`-prefixed table names in raw SQL
 		# against core's schema plus this repo's own (schema/, xml/schema/,
