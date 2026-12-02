@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-02
+
+### Security
+
+- Mermaid 12.4.1, which bundles KaTeX 0.18.10 (GHSA-238p-pmpm-9mq7). Diagrams keep their layout and
+  look; the script a page with a diagram loads grows from 3.6 to 5.8 MB.
+
 ## [0.8.0] - 2026-12-02
 
 ### Added
@@ -110,7 +117,8 @@
 - Without its Composer `vendor/` tree the extension reports a System Status error and shows a
   notice on the handbook screens instead of failing.
 
-[Unreleased]: https://github.com/civico-de/handbook/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/civico-de/handbook/compare/v0.8.1...HEAD
+[0.8.1]: https://github.com/civico-de/handbook/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/civico-de/handbook/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/civico-de/handbook/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/civico-de/handbook/compare/v0.5.0...v0.6.0
