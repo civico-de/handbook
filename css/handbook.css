@@ -207,6 +207,10 @@
   max-width: 100%;
   height: auto;
 }
+/* Mermaid colours its labels; core's `.crm-container p` would give them the page's text colour. */
+.crm-container .handbook-diagram svg p {
+  color: inherit;
+}
 .handbook-diagram-source {
   margin: 0 0 1em;
 }

@@ -95,6 +95,36 @@ for (const t of THEMES) {
   });
 }
 
+// axe skips text inside an SVG foreignObject, where Mermaid puts its labels.
+for (const t of THEMES) {
+  test(`diagram labels stay readable in ${t.name}`, async ({ page }) => {
+    setSetting("theme_backend", t.theme);
+    setSetting("riverlea_dark_mode_backend", t.dark);
+    cv("flush");
+    await page.emulateMedia({ colorScheme: t.dark === "dark" ? "dark" : "light" });
+    await page.goto(loginUrl("civicrm/handbook?p=handbook/writing-manuals"));
+    await expect(page.locator(".handbook-diagram svg")).toHaveCount(1);
+    const ratios = await page.locator(".handbook-diagram").evaluate((figure) => {
+      const lum = (c) => {
+        const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map((v) => {
+          v /= 255;
+          return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const bg = lum(getComputedStyle(figure).backgroundColor);
+      return [...figure.querySelectorAll("svg foreignObject *")]
+        .filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()))
+        .map((el) => {
+          const fg = lum(getComputedStyle(el).color);
+          return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+        });
+    });
+    expect(ratios.length).toBeGreaterThan(0);
+    expect(Math.min(...ratios)).toBeGreaterThanOrEqual(4.5);
+  });
+}
+
 // Presses Tab until the target has focus; fails after 100 presses.
 async function tabTo(page, target) {
   for (let i = 0; i < 100; i++) {
