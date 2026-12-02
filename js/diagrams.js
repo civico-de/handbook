@@ -24,7 +24,10 @@
     } catch (error) {
       const note = document.createElement("p");
       note.className = "handbook-diagram-error";
-      note.textContent = ts("This diagram could not be drawn: %1", { 1: error.message, domain: "handbook" });
+      note.textContent = ts("This diagram could not be drawn: %1", {
+        1: error.message,
+        domain: "handbook",
+      });
       pre.before(note);
       return;
     }

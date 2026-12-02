@@ -7,13 +7,14 @@ namespace Civi\Handbook;
 use CRM_Handbook_ExtensionUtil as E;
 
 /**
- * Mermaid for a page with ```mermaid blocks. Without the script the block
+ * Mermaid for a page with code blocks in the language `mermaid`. Without the script the block
  * stays what Markdown made of it: its source text.
  */
 final class Diagrams {
 
   /**
-   * How CommonMark renders a ```mermaid fence; text cannot produce it, since raw HTML is stripped.
+   * How CommonMark renders a code block in the language `mermaid`; text cannot produce it, since
+   * raw HTML is stripped.
    */
   private const MARKER = '<code class="language-mermaid">';
 

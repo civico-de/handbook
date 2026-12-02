@@ -106,10 +106,13 @@ for (const t of THEMES) {
     await expect(page.locator(".handbook-diagram svg")).toHaveCount(1);
     const ratios = await page.locator(".handbook-diagram").evaluate((figure) => {
       const lum = (c) => {
-        const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map((v) => {
-          v /= 255;
-          return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-        });
+        const [r, g, b] = c
+          .match(/[\d.]+/g)
+          .slice(0, 3)
+          .map((v) => {
+            v /= 255;
+            return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+          });
         return 0.2126 * r + 0.7152 * g + 0.0722 * b;
       };
       const bg = lum(getComputedStyle(figure).backgroundColor);
@@ -250,7 +253,9 @@ test.describe("diagrams", () => {
 
   test("a diagram that fails to draw stays text with the error", async ({ page }) => {
     await page.goto(loginUrl("civicrm/handbook?p=extra/kaputtes-diagramm"));
-    await expect(page.locator(".handbook-diagram-error")).toContainText("This diagram could not be drawn:");
+    await expect(page.locator(".handbook-diagram-error")).toContainText(
+      "This diagram could not be drawn:",
+    );
     await expect(page.locator(".handbook-content pre code.language-mermaid")).toBeVisible();
     await expect(page.locator(".handbook-diagram")).toHaveCount(0);
     // Mermaid's own error graphic and temporary container stay off the page.
