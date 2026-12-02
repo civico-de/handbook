@@ -195,6 +195,27 @@
   max-width: 100%;
   height: auto;
 }
+/* Mermaid's neutral theme draws dark on light, so the figure keeps a light ground in dark mode too. */
+.handbook-diagram {
+  margin: 1em 0;
+  padding: 1em;
+  background: #fff;
+  color: #1a1a1a;
+  border-radius: 4px;
+}
+.handbook-diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+.handbook-diagram-source {
+  margin: 0 0 1em;
+}
+.handbook-diagram-source summary {
+  cursor: pointer;
+}
+.handbook-diagram-error {
+  white-space: pre-wrap;
+}
 .handbook-table {
   overflow-x: auto;
   margin: 1em 0;

@@ -228,3 +228,11 @@ msgstr "Vom Handbuch gesehene Versionen der Erweiterungen"
 #: settings/handbook.setting.php
 msgid "Kept by the handbook to notice updated extensions; not meant to be edited."
 msgstr "Führt das Handbuch, um aktualisierte Erweiterungen zu bemerken; nicht zum Bearbeiten gedacht."
+
+#: js/diagrams.js
+msgid "This diagram could not be drawn: %1"
+msgstr "Dieses Diagramm ließ sich nicht zeichnen: %1"
+
+#: js/diagrams.js
+msgid "Diagram as text"
+msgstr "Diagramm als Text"

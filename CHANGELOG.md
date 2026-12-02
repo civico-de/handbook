@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Added
+
+- A code block in the language `mermaid` is drawn as a diagram, with its source below it under
+  "Diagram as text". Mermaid runs in strict mode and loads only on pages with a diagram; a diagram
+  with an error stays text with the error above it.
+
 ## [0.7.0] - 2026-11-20
 
 ### Added

@@ -31,6 +31,11 @@ policy:
       - tests/fixtures
     reason: 'Tiny fixtures the path and asset tests read byte for byte'
 
+  # Mermaid, staged by .civikitchen/vendor-assets.ts from package.json.
+  dist:
+    build:
+      tool: bun
+
   # Floor is measured coverage minus one (ckcoverage); ratchet up as coverage
   # grows, never down to make a red build green.
   coverage:

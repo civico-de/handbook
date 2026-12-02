@@ -135,6 +135,30 @@ A poster image that links to a video file at an https address plays in place:
 
 The link must hold the image and nothing else, and its address must end in `.mp4` or `.webm`. The handbook does not serve video files itself, so they live on a server of their own. The player loads nothing before the reader starts it, and the image's alternative text names the video; without one the poster stays a link. Where Markdown is shown without the handbook, on a code forge for example, the poster stays a link to the video.
 
+## Diagrams
+
+A code block in the language `mermaid` is drawn as a diagram in the [Mermaid](https://mermaid.js.org/) syntax:
+
+````markdown
+```mermaid
+flowchart LR
+  accTitle: From file to page
+  accDescr: A Markdown file in docs/handbook becomes a handbook page after cv flush.
+  file[Markdown file] --> flush[cv flush] --> page[Handbook page]
+```
+````
+
+It shows as:
+
+```mermaid
+flowchart LR
+  accTitle: From file to page
+  accDescr: A Markdown file in docs/handbook becomes a handbook page after cv flush.
+  file[Markdown file] --> flush[cv flush] --> page[Handbook page]
+```
+
+Below each diagram, "Diagram as text" opens its source. Screen readers announce a diagram by its `accTitle` and `accDescr`, so give every diagram both. A diagram with an error stays text, with the error above it. Mermaid runs in strict mode: labels show HTML as text, and nodes cannot be clicked. The handbook loads Mermaid only on pages with a diagram. Search finds the words of a diagram like any other text.
+
 ## Links from CiviCRM screens
 
 A page can be linked from the CiviCRM screens it describes. List their paths under `routes`:

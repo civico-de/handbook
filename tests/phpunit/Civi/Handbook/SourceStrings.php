@@ -10,7 +10,7 @@ namespace Civi\Handbook;
 final class SourceStrings {
 
   /**
-   * E::ts() literals in the PHP files and {ts} blocks in the templates, with their plural form.
+   * E::ts() literals in the PHP files, ts() literals in the scripts and {ts} blocks in the templates, with their plural form.
    *
    * @return array<string, string|null>
    */
@@ -18,7 +18,11 @@ final class SourceStrings {
     $strings = [];
     foreach (self::files() as $path) {
       $code = (string) file_get_contents($path);
-      $strings += str_ends_with($path, '.tpl') ? self::templateStrings($code) : self::phpStrings($code);
+      $strings += match (pathinfo($path, PATHINFO_EXTENSION)) {
+        'tpl' => self::templateStrings($code),
+        'js' => self::scriptStrings($code),
+        default => self::phpStrings($code),
+      };
     }
     return $strings;
   }
@@ -28,7 +32,7 @@ final class SourceStrings {
    */
   private static function files(): array {
     $files = glob(Catalogue::ROOT . '/*.php') ?: [];
-    foreach (['Civi', 'CRM', 'managed', 'settings', 'templates'] as $dir) {
+    foreach (['Civi', 'CRM', 'js', 'managed', 'settings', 'templates'] as $dir) {
       $tree = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(
         Catalogue::ROOT . '/' . $dir,
         \FilesystemIterator::SKIP_DOTS,
@@ -37,7 +41,7 @@ final class SourceStrings {
         $files[] = $file->getPathname();
       }
     }
-    return array_values(array_filter($files, static fn (string $f): bool => preg_match('/\.(php|tpl)$/', $f) === 1));
+    return array_values(array_filter($files, static fn (string $f): bool => preg_match('/\.(php|tpl|js)$/', $f) === 1));
   }
 
   /**
@@ -66,6 +70,16 @@ final class SourceStrings {
       $strings[self::unquote($argument[1])] = NULL;
     }
     return $strings;
+  }
+
+  /**
+   * The first argument of each ts() call in a script, a double-quoted literal.
+   *
+   * @return array<string, null>
+   */
+  private static function scriptStrings(string $code): array {
+    preg_match_all('/\bts\(\s*"((?:[^"\\\\]|\\\\.)*)"/', $code, $matches);
+    return array_fill_keys(array_map('stripcslashes', $matches[1]), NULL);
   }
 
   private static function unquote(string $literal): string {

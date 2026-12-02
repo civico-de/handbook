@@ -42,5 +42,6 @@ jobs:
     # Public repo: GitHub-hosted runners only, since fork PRs would run on a self-hosted one.
     with:
       runs_on: ubuntu-latest
+      bun: true
       playwright: true
       e2e: tests/e2e/missing-vendor.sh

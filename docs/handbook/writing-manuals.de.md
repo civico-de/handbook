@@ -134,6 +134,30 @@ Ein Vorschaubild, das auf eine Videodatei unter einer https-Adresse verlinkt, wi
 
 Der Link darf nur das Bild enthalten, und seine Adresse muss auf `.mp4` oder `.webm` enden. Das Handbuch liefert selbst keine Videodateien aus, sie liegen also auf einem eigenen Server. Der Player lädt nichts, bevor die Leser:innen ihn starten, und der Alternativtext des Bildes benennt das Video; ohne ihn bleibt das Vorschaubild ein Link. Wo Markdown ohne das Handbuch angezeigt wird, etwa auf einer Code-Plattform, bleibt das Vorschaubild ein Link auf das Video.
 
+## Diagramme
+
+Ein Codeblock in der Sprache `mermaid` wird als Diagramm gezeichnet, in der Syntax von [Mermaid](https://mermaid.js.org/):
+
+````markdown
+```mermaid
+flowchart LR
+  accTitle: Von der Datei zur Seite
+  accDescr: Eine Markdown-Datei in docs/handbook wird nach cv flush zu einer Seite im Handbuch.
+  file[Markdown-Datei] --> flush[cv flush] --> page[Seite im Handbuch]
+```
+````
+
+Daraus wird:
+
+```mermaid
+flowchart LR
+  accTitle: Von der Datei zur Seite
+  accDescr: Eine Markdown-Datei in docs/handbook wird nach cv flush zu einer Seite im Handbuch.
+  file[Markdown-Datei] --> flush[cv flush] --> page[Seite im Handbuch]
+```
+
+Unter jedem Diagramm öffnet „Diagramm als Text“ seinen Quelltext. Screenreader nennen ein Diagramm mit seinem `accTitle` und `accDescr`, also bekommt jedes Diagramm beides. Ein Diagramm mit einem Fehler bleibt Text, mit der Fehlermeldung darüber. Mermaid läuft im strikten Modus: Beschriftungen zeigen HTML als Text, und Knoten lassen sich nicht anklicken. Das Handbuch lädt Mermaid nur auf Seiten mit einem Diagramm. Die Suche findet die Wörter eines Diagramms wie jeden anderen Text.
+
 ## Links auf CiviCRM-Seiten
 
 Eine Seite kann von den CiviCRM-Seiten aus verlinkt werden, die sie beschreibt. Tragen Sie deren Pfade unter `routes` ein:

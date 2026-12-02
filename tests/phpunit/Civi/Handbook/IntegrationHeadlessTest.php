@@ -16,6 +16,7 @@ use Civi\Api4\Navigation;
  * @covers \CRM_Handbook_Page_Search
  * @covers \Civi\Handbook\AssetRoute
  * @covers \Civi\Handbook\RenderCache
+ * @covers \Civi\Handbook\Diagrams
  */
 final class IntegrationHeadlessTest extends HandbookTestCase {
 
@@ -114,6 +115,18 @@ final class IntegrationHeadlessTest extends HandbookTestCase {
     $this->assertStringContainsString('aria-current="page"', $html);
     $this->assertStringContainsString('href="#zweiter-abschnitt"', $html);
     $this->assertStringContainsString('role="search"', $html);
+  }
+
+  public function testOnlyAPageWithADiagramLoadsMermaid(): void {
+    $scripts = static fn (): array => array_values(array_filter(
+      ['handbook:dist/vendor/mermaid/dist/mermaid.min.js', 'handbook:js/diagrams.js'],
+      static fn (string $name): bool => \CRM_Core_Region::instance('page-footer')->get($name) !== NULL,
+    ));
+    unset(\Civi::$statics['CRM_Core_Region']);
+    $this->runPage(new \CRM_Handbook_Page_Handbook(), ['p' => 'extra/alpha']);
+    $this->assertSame([], $scripts());
+    $this->runPage(new \CRM_Handbook_Page_Handbook(), ['p' => 'handbook/writing-manuals']);
+    $this->assertSame(['handbook:dist/vendor/mermaid/dist/mermaid.min.js', 'handbook:js/diagrams.js'], $scripts());
   }
 
   public function testUnknownPageShowsIndexWithError(): void {

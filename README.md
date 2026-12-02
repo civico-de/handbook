@@ -142,6 +142,20 @@ the prefixed names. The unprefixed names do not load.
   unprefixed and are not bundled. They come from core: core passes in the
   request, takes the response and reads the check severity.
 
+### Diagrams
+
+Mermaid draws the diagrams in manuals. package.json pins it and names the one
+file the handbook serves under `civikitchen.vendor`; `bun run build` runs
+civikitchen's managed `.civikitchen/vendor-assets.ts`, which copies it with
+its licenses to `dist/vendor/mermaid/`. The release archive carries that
+directory. In a checkout, run the build once:
+
+```bash
+bun install --frozen-lockfile && bun run build
+```
+
+A page without a diagram loads no script.
+
 Two checks run against the running stack. `tests/e2e/missing-vendor.sh` checks
 that the site keeps working without the Composer libraries. `tests/browser/`
 runs axe-core colour-contrast checks of the handbook screens in the classic
@@ -149,5 +163,5 @@ theme and in Riverlea light and dark. It switches the backend theme while it
 runs and restores it afterwards:
 
 ```bash
-npm ci && npx playwright install chromium && npm run test:e2e
+bun install --frozen-lockfile && bunx playwright install --only-shell chromium && bun run test:e2e
 ```

@@ -3,6 +3,7 @@
 declare(strict_types = 1);
 
 use Civi\Handbook\Dependencies;
+use Civi\Handbook\Diagrams;
 use Civi\Handbook\HandbookException;
 use Civi\Handbook\Library;
 use Civi\Handbook\PageNav;
@@ -41,6 +42,9 @@ class CRM_Handbook_Page_Handbook extends CRM_Core_Page {
     if ($page !== NULL && $rendered !== NULL) {
       $nav = new PageNav($library);
       $this->assign('handbookHtml', $rendered['html']);
+      if (Diagrams::present($rendered['html'])) {
+        Diagrams::load();
+      }
       $this->assign('handbookBreadcrumb', $nav->breadcrumb($page));
       $this->assign('handbookPager', $nav->pager($page));
       $this->assign('handbookSections', PageSections::of($page, $rendered['headings']));

@@ -13,6 +13,12 @@ const THEMES = [
 const SCREENS = [
   { name: "index", route: "civicrm/handbook", scope: ".handbook" },
   { name: "page with sections", route: "civicrm/handbook?p=handbook/using", scope: ".handbook" },
+  {
+    name: "page with a diagram",
+    route: "civicrm/handbook?p=handbook/writing-manuals",
+    scope: ".handbook",
+    ready: ".handbook-diagram svg",
+  },
   { name: "search", route: "civicrm/handbook/search?term=Handbook", scope: ".handbook" },
   { name: "search results", route: "civicrm/handbook/search?term=Fixturewort", scope: ".handbook" },
   { name: "fixture page", route: "civicrm/handbook?p=extra/alpha", scope: ".handbook" },
@@ -51,6 +57,9 @@ for (const t of THEMES) {
       test(`${s.name} has no contrast violations`, async ({ page }) => {
         await page.goto(loginUrl(s.route));
         await expect(page.locator(s.scope).first()).toBeVisible();
+        if (s.ready) {
+          await expect(page.locator(s.ready).first()).toBeVisible();
+        }
         const results = await new AxeBuilder({ page })
           .include(s.scope)
           .exclude(".handbook-search button")
@@ -178,5 +187,50 @@ test.describe("keyboard and landmarks", () => {
     await page.locator(".handbook-content a", { hasText: "Tabellenlink" }).first().focus();
     await page.keyboard.press("Tab");
     await expect(box).toBeFocused();
+  });
+});
+
+test.describe("diagrams", () => {
+  test.beforeAll(() => {
+    setSetting("theme_backend", "minetta");
+    setSetting("riverlea_dark_mode_backend", "light");
+    cv("flush");
+  });
+
+  test("a mermaid block becomes a labelled diagram with its source as text", async ({ page }) => {
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.goto(loginUrl("civicrm/handbook?p=handbook/writing-manuals"));
+    const figure = page.locator(".handbook-content figure.handbook-diagram");
+    await expect(figure).toHaveCount(1);
+    const svg = figure.locator("svg");
+    await expect(svg).toBeVisible();
+    await expect(svg).toHaveAccessibleName("From file to page");
+    await expect(svg).toHaveAccessibleDescription(/becomes a handbook page/);
+    const source = page.locator(".handbook-diagram-source");
+    await expect(source.locator("pre")).toBeHidden();
+    await source.locator("summary", { hasText: "Diagram as text" }).click();
+    await expect(source.locator("pre code.language-mermaid")).toContainText("flowchart LR");
+    // The markdown example above it stays a code block.
+    await expect(
+      page.locator(".handbook-content pre code.language-markdown", { hasText: "```mermaid" }),
+    ).toHaveCount(1);
+    expect(errors).toEqual([]);
+  });
+
+  test("a diagram that fails to draw stays text with the error", async ({ page }) => {
+    await page.goto(loginUrl("civicrm/handbook?p=extra/kaputtes-diagramm"));
+    await expect(page.locator(".handbook-diagram-error")).toContainText("This diagram could not be drawn:");
+    await expect(page.locator(".handbook-content pre code.language-mermaid")).toBeVisible();
+    await expect(page.locator(".handbook-diagram")).toHaveCount(0);
+    // Mermaid's own error graphic and temporary container stay off the page.
+    await expect(page.locator('[id*="handbook-diagram-"]')).toHaveCount(0);
+  });
+
+  test("a page without a diagram does not load Mermaid", async ({ page }) => {
+    const scripts = [];
+    page.on("request", (request) => scripts.push(request.url()));
+    await page.goto(loginUrl("civicrm/handbook?p=handbook/using"));
+    expect(scripts.filter((url) => url.includes("mermaid"))).toEqual([]);
   });
 });

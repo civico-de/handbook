@@ -1,13 +1,25 @@
 {
-  "name": "handbook-browser-tests",
+  "name": "handbook",
   "private": true,
-  "description": "Accessibility checks of the handbook screens, run against a civikitchen stack.",
+  "description": "Mermaid for diagrams in manuals, and accessibility checks of the handbook screens against a civikitchen stack.",
   "license": "AGPL-3.0-or-later",
   "scripts": {
+    "build": "bun .civikitchen/vendor-assets.ts",
     "test:e2e": "playwright test"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",
     "@playwright/test": "1.63.0"
-  }
+  },
+  "dependencies": {
+    "mermaid": "11.17.2"
+  },
+  "civikitchen": {
+    "vendor": {
+      "mermaid": [
+        "dist/mermaid.min.js"
+      ]
+    }
+  },
+  "packageManager": "bun@1.4.5"
 }
