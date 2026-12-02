@@ -18,7 +18,7 @@
     <url desc="Support">https://github.com/civico-de/handbook/issues</url>
   </urls>
   <releaseDate>2026-12-02</releaseDate>
-  <version>0.8.0</version>
+  <version>0.8.1</version>
   <develStage>beta</develStage>
   <compatibility mode="semver">
     <ver>6.16</ver>
