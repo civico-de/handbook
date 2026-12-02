@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-02
+
 ### Added
 
 - A code block in the language `mermaid` is drawn as a diagram, with its source below it under
@@ -108,7 +110,8 @@
 - Without its Composer `vendor/` tree the extension reports a System Status error and shows a
   notice on the handbook screens instead of failing.
 
-[Unreleased]: https://github.com/civico-de/handbook/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/civico-de/handbook/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/civico-de/handbook/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/civico-de/handbook/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/civico-de/handbook/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/civico-de/handbook/compare/v0.4.0...v0.5.0
