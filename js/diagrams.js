@@ -11,6 +11,9 @@
     startOnLoad: false,
     securityLevel: "strict",
     theme: "neutral",
+    // Mermaid 12 defaults to ELK and the "neo" look; these keep the contrast-checked look.
+    layout: "dagre",
+    look: "classic",
     // The page shows its own note; Mermaid would add an error graphic to the body.
     suppressErrorRendering: true,
   });

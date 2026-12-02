@@ -12,7 +12,7 @@
     "@playwright/test": "1.63.0"
   },
   "dependencies": {
-    "mermaid": "11.17.2"
+    "mermaid": "12.4.1"
   },
   "civikitchen": {
     "vendor": {
