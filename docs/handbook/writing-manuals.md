@@ -30,6 +30,8 @@ org.example.greeter/
 
 The handbook reads the Markdown files in this directory and its subdirectories. A subdirectory with pages is a [section](#sections), and one without, like `images`, is the place for images. The rest of `docs`, such as `architecture.md`, is not part of the manual: that is the place for documentation aimed at developers. Files and directories whose name starts with a dot are skipped. Manuals of disabled extensions do not show.
 
+Extensions with an existing `handbook/` directory can keep it. Handbook uses that directory if `docs/handbook/` is absent and the extension declares no manual directory.
+
 If your extension keeps its manual in another directory, such as `manual`, name it with a tag in `info.xml`. The handbook then reads that directory instead of `docs/handbook`, by the same rules:
 
 ```xml

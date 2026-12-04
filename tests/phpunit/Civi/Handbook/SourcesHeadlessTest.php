@@ -71,6 +71,11 @@ final class SourcesHeadlessTest extends HandbookTestCase {
     $this->assertSame($base . '/docs/handbook', ExtensionDir::resolve($base, 'org.example.a', []));
   }
 
+  public function testLegacyHandbookDirIsUsedAsFallback(): void {
+    $base = (string) realpath(self::FIXTURES . '/legacy');
+    $this->assertSame($base . '/handbook', ExtensionDir::resolve($base, 'org.example.a', []));
+  }
+
   public function testNoDeclarationAndNoHandbookDirIsNoSource(): void {
     $this->assertNull(ExtensionDir::resolve((string) realpath(self::FIXTURES . '/sources'), 'org.example.a', []));
   }

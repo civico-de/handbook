@@ -7,10 +7,8 @@ namespace Civi\Handbook;
 use CRM_Handbook_ExtensionUtil as E;
 
 /**
- * Finds the source directories: every enabled extension with a docs/handbook/
- * directory, or the one its info.xml tag `handbook:dir=<name>` names, plus the
- * configured extra directory as source "extra". An extension's CHANGELOG.md
- * is recorded with its source.
+ * Finds manual directories in enabled extensions and the configured extra
+ * directory. An extension's CHANGELOG.md is recorded with its source.
  */
 final class Sources {
 

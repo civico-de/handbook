@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.8.2] - 2026-12-04
+
+### Fixed
+
+- Manuals in an extension's original `handbook/` directory still show when it
+  has no explicit directory tag and no `docs/handbook/` directory.
+
 ## [0.8.1] - 2026-12-02
 
 ### Security
@@ -117,7 +124,8 @@
 - Without its Composer `vendor/` tree the extension reports a System Status error and shows a
   notice on the handbook screens instead of failing.
 
-[Unreleased]: https://github.com/civico-de/handbook/compare/v0.8.1...HEAD
+[Unreleased]: https://github.com/civico-de/handbook/compare/v0.8.2...HEAD
+[0.8.2]: https://github.com/civico-de/handbook/compare/v0.8.1...v0.8.2
 [0.8.1]: https://github.com/civico-de/handbook/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/civico-de/handbook/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/civico-de/handbook/compare/v0.6.0...v0.7.0

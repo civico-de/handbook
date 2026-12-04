@@ -7,12 +7,14 @@ namespace Civi\Handbook;
 use CRM_Handbook_ExtensionUtil as E;
 
 /**
- * The manual directory of an extension: docs/handbook/, or the one its
- * info.xml tag `handbook:dir=<name>` names.
+ * Resolves the directory named by the extension tag, then docs/handbook/
+ * or the legacy handbook/ when the extension has no tag.
  */
 final class ExtensionDir {
 
   public const DEFAULT = 'docs/handbook';
+
+  private const LEGACY = 'handbook';
 
   public const TAG = 'handbook:dir=';
 
@@ -37,20 +39,26 @@ final class ExtensionDir {
   }
 
   /**
-   * The manual directory of an extension: the declared one, else docs/handbook/.
+   * The manual directory of an extension, including the legacy fallback.
    *
    * @param list<string> $declared
    *
    * @return string|null
-   *   NULL when nothing is declared and there is no docs/handbook/.
+   *   NULL when nothing is declared and no default directory is usable.
    *
    * @throws \InvalidArgumentException
    *   When the declaration does not name exactly one directory inside the extension.
    */
   public static function resolve(string $base, string $key, array $declared): ?string {
+    $root = realpath($base);
     if ($declared === []) {
-      $dir = realpath($base . '/' . self::DEFAULT);
-      return $dir !== FALSE && is_dir($dir) ? $dir : NULL;
+      foreach ([self::DEFAULT, self::LEGACY] as $default) {
+        $dir = realpath($base . '/' . $default);
+        if ($root !== FALSE && $dir !== FALSE && is_dir($dir) && str_starts_with($dir, $root . DIRECTORY_SEPARATOR)) {
+          return $dir;
+        }
+      }
+      return NULL;
     }
     if (count($declared) > 1) {
       throw new \InvalidArgumentException(E::ts('The extension %1 declares more than one handbook directory: %2.', [
@@ -58,7 +66,6 @@ final class ExtensionDir {
         2 => implode(', ', $declared),
       ]));
     }
-    $root = realpath($base);
     $dir = realpath($base . '/' . $declared[0]);
     // The root itself would turn README.md and CHANGELOG.md into pages.
     if ($root === FALSE || $dir === FALSE || !is_dir($dir) || !str_starts_with($dir, $root . DIRECTORY_SEPARATOR)) {

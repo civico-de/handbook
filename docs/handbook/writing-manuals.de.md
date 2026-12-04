@@ -29,6 +29,8 @@ org.example.greeter/
 
 Das Handbuch liest die Markdown-Dateien in diesem Verzeichnis und in seinen Unterverzeichnissen. Ein Unterverzeichnis mit Seiten ist ein [Thema](#themen), eines ohne, wie `images`, ist der Platz für Bilder. Der Rest von `docs`, etwa `architecture.md`, gehört nicht zur Anleitung: Dort steht die Dokumentation für Entwickler:innen. Dateien und Verzeichnisse, deren Name mit einem Punkt beginnt, werden übersprungen. Anleitungen deaktivierter Erweiterungen erscheinen nicht.
 
+Bestehende Erweiterungen können ihr Verzeichnis `handbook/` weiterverwenden. Das Handbuch liest es, wenn `docs/handbook/` fehlt und die Erweiterung kein eigenes Verzeichnis angibt.
+
 Liegt die Anleitung Ihrer Erweiterung in einem anderen Verzeichnis, etwa `manual`, nennen Sie es mit einem Tag in der `info.xml`. Das Handbuch liest dann dieses Verzeichnis statt `docs/handbook`, nach denselben Regeln:
 
 ```xml
