@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-05
+
+### Changed
+
+- The English and German introductions explain how any CiviCRM extension can ship user instructions with Handbook.
+- Readers can open the overview, reading guide and authoring guide directly from the menu.
+
 ## [0.8.3] - 2026-12-05
 
 ### Changed
@@ -131,7 +138,8 @@
 - Without its Composer `vendor/` tree the extension reports a System Status error and shows a
   notice on the handbook screens instead of failing.
 
-[Unreleased]: https://github.com/civico-de/handbook/compare/v0.8.3...HEAD
+[Unreleased]: https://github.com/civico-de/handbook/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/civico-de/handbook/compare/v0.8.3...v1.0.0
 [0.8.3]: https://github.com/civico-de/handbook/compare/v0.8.2...v0.8.3
 [0.8.2]: https://github.com/civico-de/handbook/compare/v0.8.1...v0.8.2
 [0.8.1]: https://github.com/civico-de/handbook/compare/v0.8.0...v0.8.1
