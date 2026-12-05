@@ -4,7 +4,9 @@ title: Handbook
 
 # Handbook
 
-Looking for instructions while working in CiviCRM? Open **Support › Handbook** to search the manuals on your site. If an extension links a manual page to the screen you’re using, you can open that page directly from the screen.
+Handbook defines a shared convention for publishing user instructions inside CiviCRM. Any extension can adopt it by including Markdown pages in its `docs/handbook/` directory.
+
+On sites with Handbook enabled, readers can browse and search these manuals under **Support › Handbook**. Authors can also link a page to the screen it explains, so someone configuring an extension can open its setup instructions right there.
 
 ![A reader browsing a manual inside CiviCRM, with the contents on the left and links to headings on the right](images/reading.png)
 

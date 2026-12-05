@@ -1,6 +1,5 @@
 ---
 title: Das Handbuch benutzen
-section: Lesen
 ---
 
 # Das Handbuch benutzen

@@ -1,6 +1,5 @@
 ---
 title: Anleitungen schreiben
-section: Schreiben
 ---
 
 # Anleitungen schreiben

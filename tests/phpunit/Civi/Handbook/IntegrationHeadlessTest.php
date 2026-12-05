@@ -163,7 +163,9 @@ final class IntegrationHeadlessTest extends HandbookTestCase {
       '#<nav class="handbook-breadcrumb" aria-label="Location in the handbook">\s*<ol>\s*<li><a href="[^"]*civicrm/handbook">Handbook</a></li>#',
       $html,
     );
-    $this->assertStringContainsString('<li>Writing</li>', $html);
+    $groupedPage = $this->runPage(new \CRM_Handbook_Page_Handbook(), ['p' => 'extra/kaputtes-diagramm']);
+    $this->assertStringContainsString('<li>Diagramme</li>', $groupedPage);
+    $this->assertStringNotContainsString('<li>Writing</li>', $html);
     $this->assertStringContainsString('<h2 id="handbook-sections-heading">On this page</h2>', $html);
     $this->assertMatchesRegularExpression(
       '#rel="prev" href="[^"]*handbook%2Fusing"><span class="handbook-pager-dir">Previous page</span> Using the handbook</a>#',
@@ -178,7 +180,7 @@ final class IntegrationHeadlessTest extends HandbookTestCase {
       substr_count($html, '<details class="handbook-group" open>'),
       'only the current source is open',
     );
-    $this->assertStringContainsString('<h3 class="handbook-section-name">Writing</h3>', $html);
+    $this->assertStringContainsString('<h3 class="handbook-section-name">Diagramme</h3>', $html);
     $this->assertStringContainsString(
       '<summary><h2 class="handbook-group-label">More manuals</h2></summary>',
       $html,
@@ -189,7 +191,7 @@ final class IntegrationHeadlessTest extends HandbookTestCase {
     $html = $this->runPage(new \CRM_Handbook_Page_Handbook(), []);
     $this->assertSame(2, substr_count($html, '<section class="handbook-card"'));
     $this->assertStringContainsString('<h2 id="handbook-card-extra">More manuals</h2>', $html);
-    $this->assertStringContainsString('<h3 class="handbook-section-name">Reading</h3>', $html);
+    $this->assertStringContainsString('<h3 class="handbook-section-name">Diagramme</h3>', $html);
     $this->assertDoesNotMatchRegularExpression(
       '#<ul class="handbook-toc-list">\s*</ul>#',
       $html,
@@ -206,7 +208,9 @@ final class IntegrationHeadlessTest extends HandbookTestCase {
       $html,
     );
     $this->assertStringContainsString('<label for="handbook-term">Handbuch durchsuchen</label>', $html);
-    $this->assertStringContainsString('<li>Schreiben</li>', $html);
+    $groupedPage = $this->runPage(new \CRM_Handbook_Page_Handbook(), ['p' => 'extra/kaputtes-diagramm']);
+    $this->assertStringContainsString('<li>Diagramme</li>', $groupedPage);
+    $this->assertStringNotContainsString('<li>Schreiben</li>', $html);
     $this->assertStringContainsString('<h2 id="handbook-sections-heading">Auf dieser Seite</h2>', $html);
     $this->assertStringContainsString('<h2 id="seiten-verknüpfen">Seiten verknüpfen</h2>', $html);
     $this->assertMatchesRegularExpression(
@@ -225,7 +229,7 @@ final class IntegrationHeadlessTest extends HandbookTestCase {
     $_GET = [];
     $html = $this->runPage(new \CRM_Handbook_Page_Handbook(), ['p' => 'extra/missing']);
     $this->assertStringContainsString('Diese Handbuchseite gibt es nicht.', $html);
-    $this->assertStringContainsString('<h3 class="handbook-section-name">Lesen</h3>', $html);
+    $this->assertStringContainsString('<h3 class="handbook-section-name">Diagramme</h3>', $html);
 
     $this->grant([ContextHelp::PERMISSION]);
     $_GET = ['q' => 'civicrm/dashboard'];

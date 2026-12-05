@@ -29,9 +29,9 @@ final class LibraryHeadlessTest extends HandbookTestCase {
         'handbook/writing-manuals',
         'handbook/changes',
         'extra/alpha',
-        'extra/kaputtes-diagramm',
         'extra/ohne-titel',
         'extra/zeta',
+        'extra/kaputtes-diagramm',
       ],
       $ids,
     );

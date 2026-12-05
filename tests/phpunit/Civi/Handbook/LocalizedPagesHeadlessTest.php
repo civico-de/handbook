@@ -198,14 +198,14 @@ final class LocalizedPagesHeadlessTest extends HandbookTestCase {
     $this->useLocale('de_DE');
     $page = Library::fromSystem()->find('handbook/using');
     $this->assertSame('Das Handbuch benutzen', $page->title);
-    $this->assertSame('Lesen', $page->section);
+    $this->assertNull($page->section);
     $this->assertSame(1, $page->order, 'inherited from using.md');
     $germanIds = array_map(static fn (Page $p): string => $p->id, Library::fromSystem()->pages());
 
     $this->useLocale('en_US');
     $page = Library::fromSystem()->find('handbook/using');
     $this->assertSame('Using the handbook', $page->title);
-    $this->assertSame('Reading', $page->section);
+    $this->assertNull($page->section);
     $this->assertSame($germanIds, array_map(static fn (Page $p): string => $p->id, Library::fromSystem()->pages()));
   }
 

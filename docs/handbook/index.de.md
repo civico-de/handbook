@@ -4,7 +4,9 @@ title: Handbuch
 
 # Handbuch
 
-Sie suchen beim Arbeiten in CiviCRM eine Anleitung? Unter **Support › Handbuch** können Sie die Handbücher auf Ihrer Website durchsuchen. Hat eine Erweiterung eine Anleitung mit der aktuellen Bildschirmseite verknüpft, können Sie die Anleitung direkt dort öffnen.
+Handbook legt eine gemeinsame Konvention fest, mit der jede CiviCRM-Erweiterung Anleitungen für ihre Nutzerinnen und Nutzer mitliefern kann. Dazu nimmt die Erweiterung Markdown-Seiten in ihr Verzeichnis `docs/handbook/` auf.
+
+Ist Handbook aktiviert, können Sie diese Anleitungen unter **Support › Handbuch** lesen und durchsuchen. Wer eine Anleitung schreibt, kann sie auch mit der passenden CiviCRM-Seite verknüpfen. So lässt sich zum Beispiel die Einrichtungshilfe direkt auf der Einstellungsseite öffnen.
 
 ![Leseansicht in CiviCRM mit Inhaltsverzeichnis links und Sprungmarken zu den Überschriften rechts](images/reading.png)
 

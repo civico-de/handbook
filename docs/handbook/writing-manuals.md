@@ -1,7 +1,6 @@
 ---
 title: Writing manuals
 order: 2
-section: Writing
 ---
 
 # Writing manuals

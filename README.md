@@ -1,6 +1,6 @@
 # Handbook
 
-Handbook brings extension manuals into CiviCRM. When someone needs help with a screen, they can open the relevant instructions there. Under **Support › Handbook**, they can also search across the manuals installed on their site.
+Handbook defines a shared convention that any CiviCRM extension can use to ship instructions for its users. Authors write their manual in Markdown and include it in the extension’s release. On sites with Handbook enabled, people can read and search those manuals directly in CiviCRM.
 
 ![Handbook connects Markdown manuals to navigation, search and help links in CiviCRM](docs/handbook/images/cover.png)
 

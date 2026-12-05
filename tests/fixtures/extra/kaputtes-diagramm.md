@@ -1,3 +1,7 @@
+---
+section: Diagramme
+---
+
 # Kaputtes Diagramm
 
 ```mermaid

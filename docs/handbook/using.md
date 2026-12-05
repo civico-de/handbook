@@ -1,7 +1,6 @@
 ---
 title: Using the handbook
 order: 1
-section: Reading
 ---
 
 # Using the handbook
