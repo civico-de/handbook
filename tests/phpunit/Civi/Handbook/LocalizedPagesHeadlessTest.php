@@ -215,7 +215,10 @@ final class LocalizedPagesHeadlessTest extends HandbookTestCase {
       $library = Library::fromSystem();
       $html = RenderCache::fromSystem()->page($library->find('handbook/using'), $library)['html'];
       $this->assertStringContainsString('p=handbook%2Fimages%2Fsearch-results.png', $html);
-      $this->assertSame('image/png', (new AssetResolver($library))->resolve('handbook/images/search-results.png')['type']);
+      $this->assertSame(
+        'image/png',
+        (new AssetResolver($library))->resolve('handbook/images/search-results.png')['type'],
+      );
     }
   }
 
