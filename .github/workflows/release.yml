@@ -31,3 +31,7 @@ jobs:
       # vendor/ is not committed; the archive must carry the production tree
       # that handbook.php loads.
       composer_install: true
+      # The CiviCRM Extensions Directory reads this repository's release tags.
+      mirror_url: https://lab.civicrm.org/extensions/handbook.git
+    secrets:
+      mirror_token: ${{ secrets.MIRROR_TOKEN }}
