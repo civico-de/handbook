@@ -1,22 +1,12 @@
-![Handbook: Markdown manuals go in, a table of contents, search and context links come out](docs/handbook/images/cover.png)
-
 # Handbook
 
-> **Status: beta.** The features are complete; details can still change between releases.
+Handbook brings extension manuals into CiviCRM. When someone needs help with a screen, they can open the relevant instructions there. Under **Support › Handbook**, they can also search across the manuals installed on their site.
 
-Handbook is a CiviCRM extension that shows the user manuals of your extensions
-inside CiviCRM. Every enabled extension can ship its manual as Markdown files.
-Handbook collects them in one table of contents, renders them, searches them,
-and links each page from the CiviCRM screens it describes. An extension's
-`CHANGELOG.md` becomes the last page of its manual, and "What's new" shows the
-newest release of each.
+![Handbook connects Markdown manuals to navigation, search and help links in CiviCRM](docs/handbook/images/cover.png)
 
-![A manual page in CiviCRM with its table of contents on the left and links to its headings on the right](docs/handbook/images/reading.png)
+For example, an extension that adds a settings screen can ship the setup instructions alongside its code. Readers follow the handbook link on that screen. When the extension is updated, the instructions are updated with it.
 
-The user manual is at <https://civico-de.github.io/handbook/>. Licensed under
-AGPL-3.0-or-later, see [LICENSE.txt](LICENSE.txt). Report bugs in the
-[issue tracker](https://github.com/civico-de/handbook/issues). Report security issues by email
-to security@civico.de, not in a public issue; see [SECURITY.md](SECURITY.md).
+[Read the user guide](https://civico-de.github.io/handbook/using/) · [Add a manual to an extension](https://civico-de.github.io/handbook/writing-manuals/) · [Deutsches Handbuch](https://civico-de.github.io/handbook/de/)
 
 ## Requirements
 
@@ -167,3 +157,7 @@ runs and restores it afterwards:
 ```bash
 bun install --frozen-lockfile && bunx playwright install --only-shell chromium && bun run test:e2e
 ```
+
+## License and support
+
+Handbook is licensed under [AGPL-3.0-or-later](LICENSE.txt). Report bugs in the [issue tracker](https://github.com/civico-de/handbook/issues). For security reports, follow the [security policy](SECURITY.md).

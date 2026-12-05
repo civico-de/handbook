@@ -4,13 +4,12 @@ title: Handbuch
 
 # Handbuch
 
-![Handbuch: Markdown-Anleitungen gehen hinein, Inhaltsverzeichnis, Suche und Kontext-Links heraus](images/cover.png)
+Sie suchen beim Arbeiten in CiviCRM eine Anleitung? Unter **Support › Handbuch** können Sie die Handbücher auf Ihrer Website durchsuchen. Hat eine Erweiterung eine Anleitung mit der aktuellen Bildschirmseite verknüpft, können Sie die Anleitung direkt dort öffnen.
 
-> **Status: Beta.** Der Funktionsumfang steht; Einzelheiten können sich zwischen Releases noch ändern.
+![Leseansicht in CiviCRM mit Inhaltsverzeichnis links und Sprungmarken zu den Überschriften rechts](images/reading.png)
 
-Das Handbuch zeigt die Bedienungsanleitungen Ihrer Erweiterungen direkt in CiviCRM. Jede aktivierte Erweiterung kann ihre Anleitung als Markdown-Dateien mitliefern. Das Handbuch sammelt sie in einem Inhaltsverzeichnis, stellt sie dar, durchsucht sie und verlinkt jede Seite von den CiviCRM-Seiten aus, die sie beschreibt. Liefert eine Anleitung eine Übersetzung mit, sehen die Leser:innen jede Seite in ihrer eigenen Sprache.
-
-Wer in CiviCRM arbeitet, liest die Anleitungen dort, gleich neben den Seiten, die sie beschreiben. Entwickler:innen von Erweiterungen schreiben die Anleitungen in ihrem eigenen Repository, und dieselben Dateien können auch eine Dokumentations-Website speisen.
+- [Eine Seite finden oder alle Handbücher durchsuchen](using.md)
+- [Eine Anleitung schreiben und mit einer CiviCRM-Seite verknüpfen](writing-manuals.md)
 
 ## Installation
 
@@ -42,8 +41,3 @@ The greeter sends a greeting to every new contact.
 ```
 
 Führen Sie `cv flush` aus, dann erscheint die Seite im Handbuch.
-
-## Wie es weitergeht
-
-- [Das Handbuch benutzen](using.md) erklärt die Startseite, das Inhaltsverzeichnis, die Suche, die Links auf anderen Seiten, die Berechtigung und das zusätzliche Verzeichnis.
-- [Anleitungen schreiben](writing-manuals.md) beschreibt Dateinamen, Frontmatter, Themen, die Startseite, Links, Bilder, Übersetzungen und den Cache.

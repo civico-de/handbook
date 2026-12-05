@@ -4,13 +4,12 @@ title: Handbook
 
 # Handbook
 
-![Handbook: Markdown manuals go in, a table of contents, search and context links come out](images/cover.png)
+Looking for instructions while working in CiviCRM? Open **Support › Handbook** to search the manuals on your site. If an extension links a manual page to the screen you’re using, you can open that page directly from the screen.
 
-> **Status: beta.** The features are complete; details can still change between releases.
+![A reader browsing a manual inside CiviCRM, with the contents on the left and links to headings on the right](images/reading.png)
 
-The handbook shows the user manuals of your extensions inside CiviCRM. Every enabled extension can ship its manual as a set of Markdown files. The handbook collects them in one table of contents, renders them, searches them, and links each page from the CiviCRM screens it describes. Readers see each page in their own language when the manual ships a translation.
-
-The people who work in CiviCRM read the manuals there, next to the screens they describe. Extension developers write the manuals in their own repository, and the same files can also feed a documentation website.
+- [Find a page or search across manuals](using.md)
+- [Write a manual and link it to a CiviCRM screen](writing-manuals.md)
 
 ## Install
 
@@ -42,8 +41,3 @@ The greeter sends a greeting to every new contact.
 ```
 
 Run `cv flush`, and the page appears in the handbook.
-
-## Where to go next
-
-- [Using the handbook](using.md) explains the start page, the table of contents, search, links on other screens, the permission and the extra directory.
-- [Writing manuals](writing-manuals.md) covers file names, frontmatter, sections, the landing page, links, images, translations and caching.

@@ -210,11 +210,13 @@ final class LocalizedPagesHeadlessTest extends HandbookTestCase {
   }
 
   public function testVariantsShareTheImagesOfTheSource(): void {
-    $this->useLocale('de_DE');
-    $library = Library::fromSystem();
-    $html = RenderCache::fromSystem()->page($library->find('handbook/using'), $library)['html'];
-    $this->assertStringContainsString('p=handbook%2Fimages%2Fsearch.png', $html);
-    $this->assertSame('image/png', (new AssetResolver($library))->resolve('handbook/images/search.png')['type']);
+    foreach (['en_US', 'de_DE'] as $locale) {
+      $this->useLocale($locale);
+      $library = Library::fromSystem();
+      $html = RenderCache::fromSystem()->page($library->find('handbook/using'), $library)['html'];
+      $this->assertStringContainsString('p=handbook%2Fimages%2Fsearch-results.png', $html);
+      $this->assertSame('image/png', (new AssetResolver($library))->resolve('handbook/images/search-results.png')['type']);
+    }
   }
 
 }
