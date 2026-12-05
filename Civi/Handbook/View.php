@@ -33,7 +33,10 @@ final class View {
    * @param array<string, string> $query
    */
   public static function defaultUrl(string $path, array $query, ?string $fragment = NULL): string {
-    return \CRM_Utils_System::url($path, $query, FALSE, $fragment, FALSE);
+    if ($fragment === NULL) {
+      return \CRM_Utils_System::url($path, $query, htmlize: FALSE);
+    }
+    return \CRM_Utils_System::url($path, $query, fragment: $fragment, htmlize: FALSE);
   }
 
   /**
@@ -73,7 +76,8 @@ final class View {
       $bySource[$page->source()][] = $page;
     }
     $toc = [];
-    foreach ($bySource as $source => $pages) {
+    foreach ($bySource as $pages) {
+      $source = $pages[0]->source();
       $landing = NULL;
       $bySection = [];
       foreach ($pages as $page) {
@@ -85,8 +89,8 @@ final class View {
         $bySection['s' . ($page->section ?? '')][] = $page;
       }
       $toc[] = [
-        'source' => (string) $source,
-        'label' => Ordering::sourceName($pages, $this->library->sources(), (string) $source),
+        'source' => $source,
+        'label' => Ordering::sourceName($pages, $this->library->sources(), $source),
         'open' => $openAll || in_array($currentId, array_map(static fn (Page $p): string => $p->id, $pages), TRUE),
         'landing' => $landing,
         'sections' => array_map(fn (array $group): array => [
@@ -150,17 +154,18 @@ final class View {
    * GET form target. Query parameters of the route URL (non-clean CMS URLs
    * carry the path in one) become hidden fields, since GET drops them.
    *
-   * @return array{action: string, hidden: array<string, string>}
+   * @return array{action: string, hidden: array<array-key, string>}
    */
   public static function searchForm(): array {
-    $url = \CRM_Utils_System::url('civicrm/handbook/search', '', FALSE, NULL, FALSE);
+    $url = self::defaultUrl('civicrm/handbook/search', []);
+    $query = [];
     parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
     $hidden = [];
     foreach ($query as $name => $value) {
       if (!is_string($value)) {
         continue;
       }
-      $hidden[(string) $name] = $value;
+      $hidden[$name] = $value;
     }
     return ['action' => strtok($url, '?') ?: $url, 'hidden' => $hidden];
   }

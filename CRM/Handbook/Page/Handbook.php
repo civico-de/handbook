@@ -15,6 +15,7 @@ use CRM_Handbook_ExtensionUtil as E;
 /**
  * civicrm/handbook: the index, or one page with ?p=<source>/<slug>.
  */
+// @mago-expect analysis:civikitchen/legacy-ui-base -- Smarty preserves URL fragments for handbook heading links.
 class CRM_Handbook_Page_Handbook extends CRM_Core_Page {
 
   public function run(): void {

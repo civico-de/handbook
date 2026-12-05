@@ -42,6 +42,7 @@ final class PageLoader {
   }
 
   private static function firstH1(string $body): ?string {
+    $m = [];
     return preg_match('/^# +(.+?)(?: +#+)? *$/m', $body, $m) === 1 ? $m[1] : NULL;
   }
 

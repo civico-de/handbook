@@ -66,14 +66,7 @@ final class Renderer {
     $environment->addRenderer(Video::class, new VideoRenderer());
     $this->parser = new MarkdownParser($environment);
     $this->renderer = new HtmlRenderer($environment);
-    $this->url = $url
-    ?? static fn (string $path, array $query, ?string $fragment): string => \CRM_Utils_System::url(
-      $path,
-      $query,
-      FALSE,
-      $fragment,
-      FALSE,
-    );
+    $this->url = $url ?? View::defaultUrl(...);
   }
 
   /**

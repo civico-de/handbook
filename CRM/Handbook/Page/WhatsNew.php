@@ -12,6 +12,7 @@ use CRM_Handbook_ExtensionUtil as E;
 /**
  * civicrm/handbook/whats-new: the newest release of every extension with a changelog.
  */
+// @mago-expect analysis:civikitchen/legacy-ui-base -- Smarty preserves URL fragments for handbook heading links.
 class CRM_Handbook_Page_WhatsNew extends CRM_Core_Page {
 
   public function run(): void {

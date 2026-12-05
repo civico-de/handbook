@@ -23,6 +23,7 @@ final class Frontmatter {
     if (str_starts_with($content, "\u{FEFF}")) {
       $content = substr($content, 3);
     }
+    $m = [];
     if (preg_match(self::PATTERN, $content, $m) === 1) {
       $yaml = $m[1] ?? '';
       return [$yaml === '' ? NULL : $yaml, substr($content, strlen($m[0]))];

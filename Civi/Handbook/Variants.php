@@ -33,22 +33,23 @@ final class Variants {
     array_push($this->errors, ...$tree->errors);
     $files = [];
     foreach ($relatives as $relative) {
-      $id = $source . (dirname($relative) === '.' ? '' : '/' . dirname($relative));
-      $parsed = MarkdownTree::isPath(dirname($relative)) ? PageName::parse(basename($relative)) : NULL;
+      $directory = dirname($relative);
+      $parsed = MarkdownTree::isPath($directory) ? PageName::parse(basename($relative)) : NULL;
       if ($parsed === NULL) {
         $this->errors[] = E::ts('%1: invalid file name.', [1 => $source . '/' . $relative]);
         continue;
       }
-      $files[$id][$parsed[0]][$parsed[1] ?? ''] = $dir . '/' . $relative;
+      $files[$directory][$parsed[0]][$parsed[1] ?? ''] = $dir . '/' . $relative;
     }
     $group = [];
-    foreach ($files as $id => $slugs) {
+    foreach ($files as $directory => $slugs) {
+      $id = $directory === '.' ? $source : $source . '/' . $directory;
       $pages = array_values(array_filter(array_map(
-        fn (string|int $slug, array $variants): ?Page => $this->pick((string) $id, (string) $slug, $variants),
+        fn (string|int $slug, array $variants): ?Page => $this->pick($id, (string) $slug, $variants),
         array_keys($slugs),
         $slugs,
       )));
-      if ((string) $id !== $source) {
+      if ($directory !== '.') {
         $pages = DirectorySection::apply($pages);
       }
       array_push($group, ...$pages);

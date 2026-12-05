@@ -25,7 +25,7 @@ final class AssetRoute {
       $asset = (new AssetResolver(Library::fromSystem()))->resolve(is_string($p) ? $p : '');
     }
     catch (HandbookException $e) {
-      return new Response($e->getCode(), ['Content-Type' => 'text/plain'], $e->getMessage());
+      return new Response((int) $e->getCode(), ['Content-Type' => 'text/plain'], $e->getMessage());
     }
     return new Response(
       200,

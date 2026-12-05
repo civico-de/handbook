@@ -29,6 +29,7 @@ final class PageName {
       return NULL;
     }
     $stem = substr($basename, 0, -3);
+    $m = [];
     if (preg_match('/^(.+)\.(' . self::LOCALE . ')$/', $stem, $m) === 1 && preg_match(self::SLUG, $m[1]) === 1) {
       return [$m[1], $m[2]];
     }
