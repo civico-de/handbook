@@ -29,6 +29,8 @@ Ein Pfad über der Seite zeigt, wo Sie sind: Handbuch › Anleitung › Thema. D
 
 „Auf dieser Seite“ listet die Überschriften der Seite. Auf einem sehr breiten Bildschirm steht die Liste rechts neben dem Text und bleibt beim Scrollen sichtbar. Sonst steht sie über dem Text.
 
+![Englische Leseansicht mit der aktuellen Seite im Inhaltsverzeichnis und ihren Überschriften unter „On this page“](images/reading.png)
+
 Unten führen „Vorherige Seite“ und „Nächste Seite“ in der Reihenfolge des Inhaltsverzeichnisses durch alle Anleitungen.
 
 ## Suchen
@@ -39,7 +41,7 @@ Die Treffer sind nach Seiten gruppiert. Zu jeder Seite stehen ihre Anleitung und
 
 Die Suche liest den Quelltext einer Seite Zeile für Zeile. Einen Ausdruck, den die Autor:innen auf zwei Zeilen umbrochen haben, findet sie deshalb nicht. Die passende Zeile erscheint als reiner Text, ohne Formatierung.
 
-![Suchfeld](images/search.png)
+![Treffer für „translations“ in der englischen Suche, nach Handbuchseite gruppiert und mit Links zu den passenden Abschnitten](images/search-results.png)
 
 ## Neuigkeiten
 

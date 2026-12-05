@@ -30,6 +30,8 @@ A path above the page shows where you are: Handbook › manual › section. The 
 
 "On this page" lists the headings of the page. On a very wide screen the list sits to the right of the text and stays in view while you scroll. Otherwise it sits above the text.
 
+![The reading view with the current page selected in the contents and its headings listed under “On this page”](images/reading.png)
+
 At the bottom, "Previous page" and "Next page" lead through all manuals in the order of the table of contents.
 
 ## Searching
@@ -40,7 +42,7 @@ The results are grouped by page. Each page shows its manual and section, then up
 
 Search reads one line of the page's source at a time. A phrase that the author broke across two lines is therefore not found. The matching line is shown as plain text, without formatting.
 
-![Search field](images/search.png)
+![Search results for “translations”, grouped by manual page with links to matching sections](images/search-results.png)
 
 ## What's new
 

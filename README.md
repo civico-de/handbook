@@ -11,6 +11,8 @@ and links each page from the CiviCRM screens it describes. An extension's
 `CHANGELOG.md` becomes the last page of its manual, and "What's new" shows the
 newest release of each.
 
+![A manual page in CiviCRM with its table of contents on the left and links to its headings on the right](docs/handbook/images/reading.png)
+
 The user manual is at <https://civico-de.github.io/handbook/>. Licensed under
 AGPL-3.0-or-later, see [LICENSE.txt](LICENSE.txt). Report bugs in the
 [issue tracker](https://github.com/civico-de/handbook/issues). Report security issues by email
