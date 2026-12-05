@@ -28,7 +28,7 @@ Geben Sie danach jeder Rolle, die die Anleitungen lesen soll, die Berechtigung `
 
 Öffnen Sie das Menü Support › Handbuch. Die Startseite listet jede Anleitung auf Ihrer Site, auch diese.
 
-Um Ihrer eigenen Erweiterung eine Anleitung mitzugeben, legen Sie in ihrem Wurzelverzeichnis ein Verzeichnis namens `handbook` an, mit einer Markdown-Datei pro Seite:
+Um Ihrer eigenen Erweiterung eine Anleitung mitzugeben, legen Sie im Verzeichnis Ihrer Erweiterung die Datei `docs/handbook/index.md` an. Sie ist die Startseite der Anleitung. Beispiel:
 
 ```markdown
 ---

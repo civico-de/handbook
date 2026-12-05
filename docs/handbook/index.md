@@ -28,7 +28,7 @@ Then grant the permission `access handbook` to every role that should read the m
 
 Open the menu Support › Handbook. The start page lists every manual on your site, this one included.
 
-To add a manual to your own extension, create a directory named `handbook` at its root with one Markdown file per page:
+To add a manual to your own extension, create `docs/handbook/index.md` in the extension directory. This file is the manual’s landing page. For example:
 
 ```markdown
 ---
