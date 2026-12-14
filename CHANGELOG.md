@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-14
+
 ### Added
 
 - Pages link CiviCRM screens with `civicrm:civicrm/admin/job`, built for the CMS the site runs on, and pages of other manuals with `handbook:<manual>/<page>`.
@@ -142,7 +144,8 @@
 - Without its Composer `vendor/` tree the extension reports a System Status error and shows a
   notice on the handbook screens instead of failing.
 
-[Unreleased]: https://github.com/civico-de/handbook/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/civico-de/handbook/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/civico-de/handbook/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/civico-de/handbook/compare/v0.8.3...v1.0.0
 [0.8.3]: https://github.com/civico-de/handbook/compare/v0.8.2...v0.8.3
 [0.8.2]: https://github.com/civico-de/handbook/compare/v0.8.1...v0.8.2
