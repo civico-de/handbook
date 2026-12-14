@@ -4,7 +4,7 @@ title: Das Handbuch benutzen
 
 # Das Handbuch benutzen
 
-Das Handbuch sammelt die Bedienungsanleitungen der Erweiterungen auf Ihrer Site. Sie öffnen es über das Menü Support › Handbuch.
+Das Handbuch sammelt die Bedienungsanleitungen der Erweiterungen auf Ihrer Site. Sie öffnen es über das Menü [Support › Handbuch](civicrm:civicrm/handbook).
 
 ## Die Startseite
 

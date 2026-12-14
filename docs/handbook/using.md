@@ -5,7 +5,7 @@ order: 1
 
 # Using the handbook
 
-The handbook collects the user manuals of the extensions on your site. Open it from the menu Support › Handbook.
+The handbook collects the user manuals of the extensions on your site. Open it from the menu [Support › Handbook](civicrm:civicrm/handbook).
 
 ## The start page
 

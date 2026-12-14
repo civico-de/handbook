@@ -45,7 +45,7 @@ A file name may contain only unaccented letters, digits, dots, hyphens and under
 
 Every page has an id made of the extension key and the file name without the extension, such as org.example.greeter/greetings. Its address in CiviCRM is `civicrm/handbook?p=org.example.greeter/greetings`.
 
-Run `cv flush` after you add or rename a file. The new pages then appear under Support › Handbook.
+Run `cv flush` after you add or rename a file. The new pages then appear under [Support › Handbook](civicrm:civicrm/handbook).
 
 ## Frontmatter
 

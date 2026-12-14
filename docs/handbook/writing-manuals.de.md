@@ -44,7 +44,7 @@ Ein Dateiname darf nur Buchstaben ohne Akzente oder Umlaute, Ziffern, Punkte, Bi
 
 Jede Seite hat eine ID aus dem Schlüssel der Erweiterung und dem Dateinamen ohne Endung, etwa org.example.greeter/greetings. Ihre Adresse in CiviCRM ist `civicrm/handbook?p=org.example.greeter/greetings`.
 
-Führen Sie `cv flush` aus, nachdem Sie eine Datei hinzugefügt oder umbenannt haben. Danach erscheinen die neuen Seiten unter Support › Handbuch.
+Führen Sie `cv flush` aus, nachdem Sie eine Datei hinzugefügt oder umbenannt haben. Danach erscheinen die neuen Seiten unter [Support › Handbuch](civicrm:civicrm/handbook).
 
 ## Frontmatter
 
