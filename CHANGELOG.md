@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Pages link CiviCRM screens with `civicrm:civicrm/admin/job`, built for the CMS the site runs on, and pages of other manuals with `handbook:<manual>/<page>`.
+
 ## [1.0.0] - 2026-12-05
 
 ### Changed

@@ -107,6 +107,10 @@ Um auf eine andere Seite derselben Anleitung zu verlinken, nehmen Sie ihren Pfad
 
 Jede Überschrift bekommt einen Anker aus ihrem Text in Kleinbuchstaben, mit Bindestrichen statt Leerzeichen und ohne Satzzeichen. Die Überschrift „The greeting form“ bekommt den Anker `#the-greeting-form`.
 
+Um auf eine Seite einer anderen Anleitung zu verlinken, schreiben Sie `handbook:` und die Seite so, wie die Adresszeile sie nach `?p=` zeigt, etwa `handbook:greeter/setup` oder `handbook:greeter/setup#permissions`.
+
+Um auf eine CiviCRM-Seite zu verlinken, schreiben Sie `civicrm:` und ihren Pfad, etwa `civicrm:civicrm/admin/job` oder `civicrm:civicrm/admin/setting/smtp?reset=1`. Das Handbuch baut daraus die Adresse, die die Website verwendet, ob CiviCRM eigenständig läuft oder in WordPress, Drupal oder Joomla. Nennt eine Seite einen Menüpfad oder eine Einstellungsseite, verlinken Sie ihn so, damit Leser:innen mit einem Klick dort sind. Die veröffentlichte Website einer Anleitung zeigt `civicrm:`- und `handbook:`-Links als einfachen Text, weil hinter ihr kein CiviCRM steht.
+
 Vollständige Adressen wie https://example.org, Pfade, die mit einem Schrägstrich beginnen, und Links auf einen Anker derselben Seite bleiben, wie Sie sie geschrieben haben.
 
 Das Handbuch entfernt rohes HTML aus dem Markdown und verwirft Links mit unsicheren Schemata wie javascript. Tabellen, Durchstreichungen, Aufgabenlisten und automatische Links aus GitHub Flavored Markdown funktionieren.

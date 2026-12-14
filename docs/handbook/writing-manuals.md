@@ -108,6 +108,10 @@ To link another page of the same manual, use its path relative to the linking pa
 
 Every heading gets an anchor made from its text in lower case, with hyphens for spaces and without punctuation. A heading "The greeting form" gets the anchor `#the-greeting-form`.
 
+To link a page of another manual, write `handbook:` and the page as the address bar shows it after `?p=`, such as `handbook:greeter/setup` or `handbook:greeter/setup#permissions`.
+
+To link a CiviCRM screen, write `civicrm:` and its path, such as `civicrm:civicrm/admin/job` or `civicrm:civicrm/admin/setting/smtp?reset=1`. The handbook builds the address the site uses, whether CiviCRM runs on its own or in WordPress, Drupal or Joomla. When a page names a menu path or a settings screen, link it this way, so readers get there in one click. The published website of a manual shows `civicrm:` and `handbook:` links as plain text, since it has no CiviCRM behind it.
+
 Full addresses such as https://example.org, paths that start with a slash and links to an anchor on the same page stay as you wrote them.
 
 The handbook removes raw HTML from the Markdown and drops links with unsafe schemes such as javascript. Tables, strikethrough, task lists and autolinks from GitHub Flavored Markdown work.

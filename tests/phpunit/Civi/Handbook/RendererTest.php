@@ -142,6 +142,28 @@ final class RendererTest extends TestCase {
     $this->assertStringContainsString('href="/civicrm/handbook?p=extra%2Fother#s"', $html);
   }
 
+  public function testCivicrmLinksBecomeRoutesOfThisSite(): void {
+    $html = $this->renderer()->render('extra', implode(' ', [
+      '[a](civicrm:civicrm/admin/job)',
+      '[b](civicrm:civicrm/admin/setting/smtp?reset=1)',
+      '[c](civicrm:/civicrm/admin/search#/list)',
+    ]))['html'];
+    $this->assertStringContainsString('href="/civicrm/admin/job?"', $html);
+    $this->assertStringContainsString('href="/civicrm/admin/setting/smtp?reset=1"', $html);
+    $this->assertStringContainsString('href="/civicrm/admin/search?#/list"', $html);
+    $this->assertStringNotContainsString('civicrm:', $html);
+  }
+
+  public function testHandbookLinksOpenAPageOfAnyManual(): void {
+    $html = $this->renderer()->render('extra', implode(' ', [
+      '[a](handbook:other/setup)',
+      '[b](handbook:other/setup/rights.de.md#x)',
+    ]))['html'];
+    $this->assertStringContainsString('href="/civicrm/handbook?p=other%2Fsetup"', $html);
+    $this->assertStringContainsString('href="/civicrm/handbook?p=other%2Fsetup%2Frights#x"', $html);
+    $this->assertStringNotContainsString('handbook:', $html);
+  }
+
   public function testProtocolRelativeImagesLoadFromTheirOrigin(): void {
     $html = $this->renderer()->render('extra', '![x](//example.org/x.png)')['html'];
     $this->assertStringContainsString('src="//example.org/x.png"', $html);

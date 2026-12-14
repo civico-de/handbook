@@ -21,8 +21,9 @@ use Civi\Handbook\Vendor\League\CommonMark\Renderer\HtmlRenderer;
 
 /**
  * Markdown to HTML: raw HTML stripped, unsafe links dropped, headings carry
- * slug ids, relative page and image links point into the handbook routes, and
- * a poster image linked to an https video file plays in place.
+ * slug ids, relative page and image links point into the handbook routes,
+ * `civicrm:` and `handbook:` links become URLs of this site, and a poster
+ * image linked to an https video file plays in place.
  */
 final class Renderer {
 
@@ -126,6 +127,12 @@ final class Renderer {
   }
 
   private function linkUrl(string $dir, string $url): string {
+    if (str_starts_with($url, 'civicrm:')) {
+      return $this->civicrmUrl(substr($url, strlen('civicrm:')));
+    }
+    if (str_starts_with($url, 'handbook:')) {
+      return $this->handbookUrl(substr($url, strlen('handbook:')));
+    }
     if (!self::isRelative($url)) {
       return $url;
     }
@@ -142,6 +149,32 @@ final class Renderer {
       );
     }
     return $this->imageUrl($dir, $url);
+  }
+
+  /**
+   * `civicrm:civicrm/admin/job?reset=1#x`: a CiviCRM route, built for the CMS the site runs on.
+   */
+  private function civicrmUrl(string $target): string {
+    [$rest, $fragment] = array_pad(explode('#', $target, 2), 2, NULL);
+    [$path, $query] = array_pad(explode('?', (string) $rest, 2), 2, '');
+    parse_str((string) $query, $parsed);
+    $params = [];
+    foreach ($parsed as $key => $value) {
+      if (is_string($value)) {
+        $params[(string) $key] = $value;
+      }
+    }
+    return ($this->url)(trim((string) $path, '/'), $params, $fragment);
+  }
+
+  /**
+   * `handbook:<source>/<page>#x`: a page of any manual, named as in `?p=`.
+   */
+  private function handbookUrl(string $target): string {
+    [$path, $fragment] = array_pad(explode('#', $target, 2), 2, NULL);
+    [$source, $page] = array_pad(explode('/', trim((string) $path, '/'), 2), 2, '');
+    $page = str_ends_with($page, '.md') ? dirname($page) . '/' . PageName::slug(basename($page)) : $page;
+    return ($this->url)('civicrm/handbook', ['p' => PagePath::resolve($source, $page)], $fragment);
   }
 
   private function imageUrl(string $dir, string $url): string {
