@@ -127,14 +127,8 @@ final class Renderer {
   }
 
   private function linkUrl(string $dir, string $url): string {
-    if (str_starts_with($url, 'civicrm:')) {
-      return $this->civicrmUrl(substr($url, strlen('civicrm:')));
-    }
-    if (str_starts_with($url, 'handbook:')) {
-      return $this->handbookUrl(substr($url, strlen('handbook:')));
-    }
     if (!self::isRelative($url)) {
-      return $url;
+      return AppLink::url($url, $this->url) ?? $url;
     }
     [$path, $fragment] = array_pad(explode('#', $url, 2), 2, NULL);
     // The page route takes no query of its own; ?… after the filename is dropped.
@@ -149,32 +143,6 @@ final class Renderer {
       );
     }
     return $this->imageUrl($dir, $url);
-  }
-
-  /**
-   * `civicrm:civicrm/admin/job?reset=1#x`: a CiviCRM route, built for the CMS the site runs on.
-   */
-  private function civicrmUrl(string $target): string {
-    [$rest, $fragment] = array_pad(explode('#', $target, 2), 2, NULL);
-    [$path, $query] = array_pad(explode('?', (string) $rest, 2), 2, '');
-    parse_str((string) $query, $parsed);
-    $params = [];
-    foreach ($parsed as $key => $value) {
-      if (is_string($value)) {
-        $params[(string) $key] = $value;
-      }
-    }
-    return ($this->url)(trim((string) $path, '/'), $params, $fragment);
-  }
-
-  /**
-   * `handbook:<source>/<page>#x`: a page of any manual, named as in `?p=`.
-   */
-  private function handbookUrl(string $target): string {
-    [$path, $fragment] = array_pad(explode('#', $target, 2), 2, NULL);
-    [$source, $page] = array_pad(explode('/', trim((string) $path, '/'), 2), 2, '');
-    $page = str_ends_with($page, '.md') ? dirname($page) . '/' . PageName::slug(basename($page)) : $page;
-    return ($this->url)('civicrm/handbook', ['p' => PagePath::resolve($source, $page)], $fragment);
   }
 
   private function imageUrl(string $dir, string $url): string {
