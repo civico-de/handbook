@@ -5,6 +5,7 @@ declare(strict_types = 1);
 namespace Civi\Handbook;
 
 use Civi\Api4\Navigation;
+use CRM_Handbook_ExtensionUtil as E;
 
 /**
  * Permission, routes, screens and context links through the CiviCRM layers.
@@ -73,6 +74,25 @@ final class IntegrationHeadlessTest extends HandbookTestCase {
     $this->assertSame('Support', $item['parent_id.name']);
     $this->assertSame('civicrm/handbook', $item['url']);
     $this->assertSame([ContextHelp::PERMISSION], $item['permission']);
+  }
+
+  public function testNavigationEntryWithoutASupportMenu(): void {
+    Navigation::delete(FALSE)->addWhere('name', '=', 'handbook_manual')->execute();
+    Navigation::update(FALSE)->addWhere('name', '=', 'Support')->addValue('name', 'renamed')->execute();
+    \Civi\Api4\Managed::delete(FALSE)
+      ->addWhere('module', '=', E::LONG_NAME)
+      ->addWhere('name', '=', 'Navigation_Handbook')
+      ->execute();
+
+    \CRM_Core_ManagedEntities::singleton(TRUE)->reconcile([E::LONG_NAME]);
+
+    $item = Navigation::get(FALSE)
+      ->addSelect('parent_id', 'url')
+      ->addWhere('name', '=', 'handbook_manual')
+      ->execute()
+      ->single();
+    $this->assertNull($item['parent_id']);
+    $this->assertSame('civicrm/handbook', $item['url']);
   }
 
   public function testContextLinkIsAddedOnceOnMatchingRoute(): void {

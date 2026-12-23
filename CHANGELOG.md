@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- On a site without the Support menu, Handbook appears as a top-level menu entry instead of not at all.
+
 ## [1.1.0] - 2026-12-14
 
 ### Added
