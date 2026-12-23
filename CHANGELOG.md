@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-23
+
 ### Fixed
 
 - On a site without the Support menu, Handbook appears as a top-level menu entry instead of not at all.
@@ -148,7 +150,8 @@
 - Without its Composer `vendor/` tree the extension reports a System Status error and shows a
   notice on the handbook screens instead of failing.
 
-[Unreleased]: https://github.com/civico-de/handbook/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/civico-de/handbook/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/civico-de/handbook/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/civico-de/handbook/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/civico-de/handbook/compare/v0.8.3...v1.0.0
 [0.8.3]: https://github.com/civico-de/handbook/compare/v0.8.2...v0.8.3
