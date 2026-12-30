@@ -79,7 +79,7 @@ final class Sources {
       return [];
     }
     $source = ['dir' => $dir, 'label' => is_string($label) ? $label : $key];
-    if ($changelog !== FALSE && is_file($changelog)) {
+    if ($changelog !== FALSE && PageLoader::isReadable($changelog)) {
       $source['changelog'] = $changelog;
     }
     return [$key => $source];

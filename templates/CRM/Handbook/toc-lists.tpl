@@ -5,7 +5,7 @@
   </ul>
 {/if}
 {foreach from=$group.sections item=section}
-  {if $section.name}<h3 class="handbook-section-name">{$section.name|escape}</h3>{/if}
+  {if isset($section.name)}<h3 class="handbook-section-name">{$section.name|escape}</h3>{/if}
   <ul class="handbook-toc-list">
     {foreach from=$section.pages item=entry}
       <li><a href="{$entry.url|escape}"{if $entry.current} aria-current="page" class="handbook-current"{/if}>{$entry.title|escape}</a></li>

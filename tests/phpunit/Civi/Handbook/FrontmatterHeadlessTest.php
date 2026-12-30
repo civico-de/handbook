@@ -52,7 +52,13 @@ final class FrontmatterHeadlessTest extends HandbookTestCase {
     PageLoader::load('s', $this->file("---\n1: eins\n---\nText\n"));
   }
 
+  public function testMissingPageCannotEnterTheIndex(): void {
+    $this->expectException(HandbookException::class);
+    PageLoader::load('s', sys_get_temp_dir() . '/missing-' . bin2hex(random_bytes(5)) . '.md');
+  }
+
   public function testSectionIsReadAsText(): void {
+    $this->assertSame('0', PageLoader::load('s', $this->file("---\nsection: '0'\n---\n"))->section);
     $page = PageLoader::load('s', $this->file("---\nsection: Geld\n---\n# Rechnung\n"));
     $this->assertSame('Geld', $page->section);
     $this->assertNull(PageLoader::load('s', $this->file("# Ohne\n"))->section);

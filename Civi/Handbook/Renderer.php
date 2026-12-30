@@ -149,7 +149,8 @@ final class Renderer {
     if (!self::isRelative($url)) {
       return $url;
     }
-    return ($this->url)('civicrm/handbook/asset', ['p' => PagePath::resolve($dir, $url)], NULL);
+    $path = rawurldecode(substr($url, 0, strcspn($url, '?#')));
+    return ($this->url)('civicrm/handbook/asset', ['p' => PagePath::resolve($dir, $path)], NULL);
   }
 
 }

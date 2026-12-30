@@ -29,7 +29,11 @@ final class PageLoader {
     if ($parsed === NULL) {
       throw HandbookException::badRequest(E::ts('%1: invalid file name.', [1 => $name]));
     }
-    [$yaml, $body] = Frontmatter::split((string) file_get_contents($file));
+    $content = self::read($file);
+    if ($content === FALSE) {
+      throw HandbookException::notFound("Cannot read {$name}");
+    }
+    [$yaml, $body] = Frontmatter::split($content);
     $own = Frontmatter::parse($name, $yaml);
     $meta = $own;
     $meta['title'] ??= self::firstH1($body) ?? $default->title ?? $parsed[0];
@@ -39,6 +43,16 @@ final class PageLoader {
       $file,
       $default === NULL ? $meta : PageMeta::inherit($meta, $own, $default),
     );
+  }
+
+  public static function isReadable(string $file): bool {
+    return is_file($file) && is_readable($file);
+  }
+
+  public static function read(string $file): string|false {
+    // A file can disappear between scanning and reading. Both callers handle FALSE.
+    // @mago-expect lint:no-error-control-operator
+    return self::isReadable($file) ? @file_get_contents($file) : FALSE;
   }
 
   private static function firstH1(string $body): ?string {

@@ -41,10 +41,14 @@ final class WhatsNewHeadlessTest extends HandbookTestCase {
       );
       $sources[$key] = ['dir' => $dir, 'label' => $key, 'changelog' => $dir . '/CHANGELOG.md'];
     }
-    $entries = (new WhatsNew(new Library($sources), new RenderCache(NULL)))->entries();
+    $news = new WhatsNew(new Library($sources), new RenderCache(NULL));
+    $entries = $news->entries();
     $this->assertSame(['b', 'a'], array_column($entries, 'source'));
     $this->assertStringContainsString('<h3 id="b-added">', $entries[0]['html']);
     $this->assertStringContainsString('<h3 id="a-added">', $entries[1]['html']);
+
+    unlink($sources['b']['changelog']);
+    $this->assertSame(['a'], array_column($news->entries(), 'source'));
   }
 
   public function testReferenceLinksAndFragmentsKeepWorking(): void {

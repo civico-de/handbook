@@ -36,8 +36,13 @@ final class WhatsNew {
       if (!$page->isChangelog()) {
         continue;
       }
-      $body = $this->library->body($page);
-      $latest = self::latest($body, $this->cache->page($page, $this->library)['headings']);
+      try {
+        $body = $this->library->body($page);
+        $latest = self::latest($body, $this->cache->page($page, $this->library)['headings']);
+      }
+      catch (HandbookException $e) {
+        continue;
+      }
       if ($latest === NULL) {
         continue;
       }

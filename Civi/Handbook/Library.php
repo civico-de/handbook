@@ -125,7 +125,7 @@ final class Library {
    * The Markdown of a page without its frontmatter; a changelog without an empty Unreleased section.
    */
   public function body(Page $page): string {
-    $content = is_file($page->file) && is_readable($page->file) ? file_get_contents($page->file) : FALSE;
+    $content = PageLoader::read($page->file);
     if ($content === FALSE) {
       // The cached list is stale: drop it so the next listing rescans.
       $this->cache?->delete($this->cacheKey());

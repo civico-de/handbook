@@ -207,6 +207,22 @@ final class IntegrationHeadlessTest extends HandbookTestCase {
     );
   }
 
+  public function testZeroIsAVisibleSectionName(): void {
+    $dir = sys_get_temp_dir() . '/handbook-zero-' . bin2hex(random_bytes(5));
+    mkdir($dir);
+    try {
+      file_put_contents($dir . '/zero.md', "---\nsection: '0'\n---\n# Zero\n");
+      $this->useExtraDir($dir);
+      $html = $this->runPage(new \CRM_Handbook_Page_Handbook(), []);
+      $this->assertStringContainsString('<h3 class="handbook-section-name">0</h3>', $html);
+      $this->assertStringNotContainsString('<h3 class="handbook-section-name"></h3>', $html);
+    }
+    finally {
+      unlink($dir . '/zero.md');
+      rmdir($dir);
+    }
+  }
+
   public function testIndexShowsOneCardPerSourceWithSections(): void {
     $html = $this->runPage(new \CRM_Handbook_Page_Handbook(), []);
     $this->assertSame(2, substr_count($html, '<section class="handbook-card"'));
